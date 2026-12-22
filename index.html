@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>逻辑设计（数字逻辑）复习讲义 · 知识点精讲与例题精解</title>
 <meta name="description" content="数字逻辑 / 逻辑设计课程复习讲义：7 章知识点、21 道课件同源例题、每章配套视频页内播放，支持本地阅读与打印。" />
 <style>
@@ -47,6 +47,7 @@ ul, ol { margin: 0 0 14px; padding-left: 22px; }
 li { margin-bottom: 6px; }
 sup, sub { font-size: 75%; line-height: 0; }
 ::selection { background: #bfe0ff; }
+:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
 
 /* ---------- 顶部栏 ---------- */
 .site-header {
@@ -63,7 +64,8 @@ sup, sub { font-size: 75%; line-height: 0; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 20px;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
 }
 .brand {
   display: inline-flex;
@@ -92,6 +94,7 @@ sup, sub { font-size: 75%; line-height: 0; }
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: none;
 }
 .header-btn {
   display: inline-flex;
@@ -118,6 +121,7 @@ sup, sub { font-size: 75%; line-height: 0; }
   display: none;
   align-items: center;
   gap: 6px;
+  flex: none;
   height: 34px;
   padding: 0 12px;
   border: 1px solid var(--line);
@@ -148,13 +152,38 @@ sup, sub { font-size: 75%; line-height: 0; }
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.toc-title {
-  margin: 0 0 8px;
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
   padding: 0 12px;
+}
+.toc-title {
+  margin: 0;
+  padding: 0;
   font-size: 12px;
   letter-spacing: .16em;
   color: var(--muted);
 }
+.toc-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1;
+  font-family: inherit;
+  cursor: pointer;
+}
+.toc-close:hover { color: var(--brand); border-color: #b9d2ea; background: var(--brand-soft); }
 .toc ul { list-style: none; margin: 0 0 22px; padding: 0; }
 .toc li { margin: 2px 0; }
 .toc a {
@@ -270,6 +299,7 @@ sup, sub { font-size: 75%; line-height: 0; }
   box-shadow: var(--shadow);
 }
 .page + .page { margin-top: 18px; }
+.page, .cover { overflow-wrap: anywhere; }
 
 h2.sec {
   display: flex;
@@ -322,6 +352,7 @@ h3.sub {
 .box.warn .t { color: var(--amber); }
 
 /* 表格 */
+.table-hint { display: none; }
 .table-wrap {
   margin: 12px 0 16px;
   border: 1px solid var(--line);
@@ -467,39 +498,108 @@ tr:nth-child(even) td { background: #f6f9fc; }
 @media (max-width: 1080px) {
   .sidebar {
     transform: translateX(-102%);
-    transition: transform .22s ease;
+    transition: transform .22s ease, visibility .22s;
     box-shadow: 12px 0 32px rgba(10, 25, 45, .18);
-    width: min(300px, 84vw);
+    width: min(310px, 86vw);
+    visibility: hidden;
   }
-  .sidebar.open { transform: translateX(0); }
+  .sidebar.open { transform: translateX(0); visibility: visible; }
   .toc-toggle { display: inline-flex; }
+  .toc-close { display: inline-flex; }
   .main { margin-left: 0; }
   .content { padding: 24px 20px 84px; }
 }
+@supports (height: 100dvh) {
+  @media (max-width: 1080px) {
+    .sidebar { bottom: auto; height: calc(100dvh - var(--header-h)); }
+  }
+}
 @media (max-width: 760px) {
-  body { font-size: 15.5px; }
-  .header-inner { padding: 0 12px; }
-  .brand { font-size: 14.5px; }
+  body { font-size: 16px; }
+  .header-inner {
+    gap: 8px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .toc-toggle, .header-btn { height: 40px; }
+  .toc-toggle { padding: 0 11px; }
+  .brand { font-size: 15px; min-width: 0; }
   .hide-sm { display: none; }
-  .page { padding: 24px 18px; border-radius: 12px; }
-  .cover { padding: 30px 22px 26px; border-radius: 14px; }
-  .cover .durwrap { grid-template-columns: repeat(2, 1fr); }
+  .content {
+    padding-top: 16px;
+    padding-bottom: 84px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .chapter { margin-top: 20px; }
+  .page { padding: 22px 16px; border-radius: 12px; }
+  .page + .page { margin-top: 14px; }
+  .cover { padding: 26px 20px 24px; border-radius: 14px; }
+  .cover h1 { font-size: clamp(24px, 7.4vw, 28px); margin-bottom: 14px; }
+  .cover .kicker { font-size: 12px; letter-spacing: .2em; margin-bottom: 10px; }
+  .cover .sub { font-size: 14.5px; margin-bottom: 16px; }
+  .cover .meta { font-size: 13px; line-height: 1.8; padding: 12px 14px; margin-bottom: 14px; }
+  .cover .tip { font-size: 13.5px; }
+  .cover .durwrap { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+  .cover .durwrap .d { padding: 10px 12px; }
   .cover .durwrap .v { font-size: 17px; }
-  h2.sec { font-size: 20px; }
-  h2.sec small { margin-left: 0; width: 100%; }
-  h3.sub { font-size: 17px; }
-  .two { grid-template-columns: 1fr; }
-  .qa .q { font-size: 15px; }
-  .video-panel { padding: 12px; }
-  .video-head { flex-wrap: wrap; }
-  .back-top { right: 14px; bottom: 14px; }
+  .cover .durwrap .k { font-size: 11.5px; }
+  h2.sec { font-size: 20px; gap: 8px; margin-bottom: 16px; padding-bottom: 10px; }
+  h2.sec .idx { min-width: 30px; font-size: 13px; padding: 2px 8px; }
+  h2.sec small { margin-left: 0; width: 100%; font-size: 12.5px; }
+  h3.sub { font-size: 17px; margin: 22px 0 10px; padding-left: 10px; }
+  .two { grid-template-columns: 1fr; gap: 0; }
+  .two .box { margin-bottom: 12px; }
+  .box { padding: 12px 14px; font-size: 15px; }
+  .qa .q { font-size: 15.5px; margin: 18px 0 6px; }
+  .qa .ans { padding: 10px 12px; font-size: 15.5px; }
+  .qa .q .tag { font-size: 10.5px; }
+  .course { padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  .video-panel { padding: 12px 10px; margin-left: -4px; margin-right: -4px; margin-bottom: 20px; }
+  .video-head { flex-wrap: wrap; gap: 4px 10px; }
+  .video-head-title { font-size: 12.5px; }
+  .video-meta { font-size: 11.5px; }
+  .video-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .video-tabs::-webkit-scrollbar { display: none; }
+  .video-tab { flex: 0 0 auto; white-space: nowrap; padding: 9px 12px; font-size: 13px; }
+  .video-tab .vt-title { white-space: nowrap; }
+  .video-foot { font-size: 12px; gap: 4px 10px; }
+  .video-open { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; margin-right: -4px; }
+  .table-wrap { margin: 10px 0 12px; }
+  .table-hint { display: block; margin: 8px 0 -4px; font-size: 12px; color: var(--muted); }
+  table { font-size: 13px; min-width: 560px; }
+  th { padding: 8px; }
+  td { padding: 7px 8px; line-height: 1.65; }
+  .sidebar { width: min(310px, 86vw); padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+  .toc a { padding: 10px 12px; font-size: 14.5px; }
+  .toc-close { width: 36px; height: 36px; font-size: 22px; }
+  .toc-note { font-size: 12px; }
+  .back-top { right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 440px) {
+  .brand-extra { display: none; }
+  .header-inner {
+    gap: 8px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .cover { padding: 24px 16px 22px; }
+  .cover h1 { font-size: 24px; }
+  .page { padding: 20px 14px; }
 }
 
 /* ---------- 打印 / 存 PDF ---------- */
 @media print {
   @page { size: A4; margin: 12mm 13mm; }
   body { background: #fff; color: #111; font-size: 10.4pt; line-height: 1.65; }
-  .site-header, .sidebar, .overlay, .back-top, .video-panel, .toc-toggle { display: none !important; }
+  .site-header, .sidebar, .overlay, .back-top, .video-panel, .toc-toggle, .table-hint { display: none !important; }
   .main { margin: 0; padding: 0; }
   .content { max-width: none; padding: 0; }
   .cover {
@@ -532,7 +632,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
 <header class="site-header">
   <div class="header-inner">
     <button class="toc-toggle" id="tocToggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ 目录</button>
-    <a class="brand" href="#top"><span class="brand-mark">逻</span>逻辑设计 · 复习讲义</a>
+    <a class="brand" href="#top"><span class="brand-mark">逻</span><span class="brand-text">逻辑设计<span class="brand-extra"> · 复习讲义</span></span></a>
     <nav class="header-actions" aria-label="站点操作">
       <a class="header-btn hide-sm" href="https://github.com/1iusha/ppt2notes" target="_blank" rel="noopener">讲义仓库</a>
       <button class="header-btn" id="printBtn" type="button">打印 / PDF</button>
@@ -543,7 +643,10 @@ tr:nth-child(even) td { background: #f6f9fc; }
 
 <aside class="sidebar" id="sidebar">
   <nav class="toc" aria-label="讲义目录">
-    <p class="toc-title">讲义目录</p>
+    <div class="toc-head">
+      <p class="toc-title">讲义目录</p>
+      <button class="toc-close" id="tocClose" type="button" aria-label="关闭目录">×</button>
+    </div>
     <ul>
         <li><a href="#top"><span class="toc-idx">✦</span><span class="toc-label">封面与用法</span></a></li>
         <li><a href="#sec-00"><span class="toc-idx">00</span><span class="toc-label">课程地图与资料清单</span></a></li>
@@ -631,7 +734,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1xP4y1G7bJ" data-link="https://www.bilibili.com/video/BV1xP4y1G7bJ/" data-title="1.2 二进制算术运算及常用编码"><span class="vt-title">1.2 二进制算术运算及常用编码</span><span class="vt-dur">41:08</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV18Z4y1Q7iq&page=1&as_wide=1&high_quality=1&danmaku=0" title="1.1 常用数制及数制的转换" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV18Z4y1Q7iq&page=1&as_wide=1&high_quality=1&danmaku=0" title="1.1 常用数制及数制的转换" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>1.1 常用数制及数制的转换</b></span>
@@ -720,7 +823,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1uL411j77m" data-link="https://www.bilibili.com/video/BV1uL411j77m/" data-title="2.8 具有无关项及多输出逻辑函数的化简"><span class="vt-title">2.8 具有无关项及多输出逻辑函数的化简</span><span class="vt-dur">26:28</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV1cQ4y1v77n&page=1&as_wide=1&high_quality=1&danmaku=0" title="2.6 逻辑函数的公式化简法" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1cQ4y1v77n&page=1&as_wide=1&high_quality=1&danmaku=0" title="2.6 逻辑函数的公式化简法" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>2.6 逻辑函数的公式化简法</b></span>
@@ -811,7 +914,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1QQ4y1e7yu" data-link="https://www.bilibili.com/video/BV1QQ4y1e7yu/" data-title="4.12 组合逻辑电路中的竞争-冒险现象"><span class="vt-title">4.12 组合逻辑电路中的竞争-冒险现象</span><span class="vt-dur">17:56</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV19Q4y1e7wB&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.1 组合逻辑电路概述及分析方法" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV19Q4y1e7wB&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.1 组合逻辑电路概述及分析方法" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>4.1 组合逻辑电路概述及分析方法</b></span>
@@ -893,7 +996,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1rr4y1U7ej" data-link="https://www.bilibili.com/video/BV1rr4y1U7ej/" data-title="6.14 同步时序逻辑电路的设计方法"><span class="vt-title">6.14 同步时序逻辑电路的设计方法</span><span class="vt-dur">34:16</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV1U34y1X7Gu&page=1&as_wide=1&high_quality=1&danmaku=0" title="5.8 脉冲触发的 JK 触发器" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1U34y1X7Gu&page=1&as_wide=1&high_quality=1&danmaku=0" title="5.8 脉冲触发的 JK 触发器" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>5.8 脉冲触发的 JK 触发器</b></span>
@@ -979,7 +1082,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab is-active" role="tab" aria-selected="true" data-bvid="BV1kv4y1r7Do" data-link="https://www.bilibili.com/video/BV1kv4y1r7Do" data-title="速成指南 6.1–6.9 脉冲异步与电平异步"><span class="vt-title">速成指南 6.1–6.9 脉冲异步与电平异步</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV1kv4y1r7Do&page=1&as_wide=1&high_quality=1&danmaku=0" title="速成指南 6.1–6.9 脉冲异步与电平异步" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1kv4y1r7Do&page=1&as_wide=1&high_quality=1&danmaku=0" title="速成指南 6.1–6.9 脉冲异步与电平异步" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>速成指南 6.1–6.9 脉冲异步与电平异步</b></span>
@@ -1039,7 +1142,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1fF411z7ye" data-link="https://www.bilibili.com/video/BV1fF411z7ye/" data-title="6.12 任意进制计数器"><span class="vt-title">6.12 任意进制计数器</span><span class="vt-dur">51:55</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV1yL4y1H7FX&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.7 加法器" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1yL4y1H7FX&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.7 加法器" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>4.7 加法器</b></span>
@@ -1126,7 +1229,7 @@ tr:nth-child(even) td { background: #f6f9fc; }
       <button type="button" class="video-tab" role="tab" aria-selected="false" data-bvid="BV1kv4y1r7Do" data-link="https://www.bilibili.com/video/BV1kv4y1r7Do" data-title="速成指南 8.1 PROM 和 PLA"><span class="vt-title">速成指南 8.1 PROM 和 PLA</span><span class="vt-dur">29:11</span></button>
     </div>
     <div class="video-frame">
-      <iframe src="https://player.bilibili.com/player.html?bvid=BV1QZ4y197LS&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.11 可编程逻辑器件" loading="lazy" allowfullscreen allow="autoplay; fullscreen" scrolling="no" frameborder="0"></iframe>
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1QZ4y197LS&page=1&as_wide=1&high_quality=1&danmaku=0" title="4.11 可编程逻辑器件" loading="lazy" allowfullscreen playsinline allow="autoplay; fullscreen; picture-in-picture" scrolling="no" frameborder="0"></iframe>
     </div>
     <div class="video-foot">
       <span class="video-now">当前：<b>4.11 可编程逻辑器件</b></span>
@@ -1254,12 +1357,32 @@ tr:nth-child(even) td { background: #f6f9fc; }
     setSidebar(!sidebar.classList.contains('open'));
   });
   overlay.addEventListener('click', function () { setSidebar(false); });
+  var tocClose = doc.getElementById('tocClose');
+  if (tocClose) tocClose.addEventListener('click', function () { setSidebar(false); });
   doc.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setSidebar(false);
   });
   window.addEventListener('resize', function () {
     if (window.innerWidth > 1080) setSidebar(false);
+    updateTableHints();
   });
+
+  var tableWraps = Array.prototype.slice.call(doc.querySelectorAll('.table-wrap'));
+  function updateTableHints() {
+    tableWraps.forEach(function (wrap) {
+      var need = wrap.scrollWidth > wrap.clientWidth + 2;
+      var prev = wrap.previousElementSibling;
+      var has = prev && prev.classList && prev.classList.contains('table-hint');
+      if (need && !has) {
+        var hint = doc.createElement('p');
+        hint.className = 'table-hint';
+        hint.textContent = '表格较宽，可左右滑动查看 →';
+        wrap.parentNode.insertBefore(hint, wrap);
+      } else if (!need && has) {
+        prev.remove();
+      }
+    });
+  }
 
   var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.toc a[href^="#"]'));
   var spyItems = tocLinks.map(function (link) {
@@ -1291,8 +1414,9 @@ tr:nth-child(even) td { background: #f6f9fc; }
       ticking = true;
     }
   }, { passive: true });
-  window.addEventListener('load', onScroll);
+  window.addEventListener('load', function () { onScroll(); updateTableHints(); });
   onScroll();
+  updateTableHints();
 
   backTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });

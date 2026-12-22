@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的名字 · 个人主页</title>
+  <meta name="description" content="你的名字的个人主页，记录关于我、技能与项目。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="#top">你的名字</a>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <p class="hero-greeting">你好，我是</p>
+      <h1 class="hero-title">你的名字</h1>
+      <p class="hero-subtitle">一句话介绍自己，例如：前端开发者 / 终身学习者。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">看看我的项目</a>
+        <a class="btn ghost" href="#contact">联系我</a>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2 class="section-title">关于我</h2>
+      <p class="section-text">
+        这里写一段自我介绍：你是谁、目前在做什么、关注哪些方向。
+        可以写两三句话，让访问者快速了解你。
+      </p>
+      <ul class="facts">
+        <li><strong>所在地</strong><span>城市，国家</span></li>
+        <li><strong>职业</strong><span>职位或角色</span></li>
+        <li><strong>兴趣</strong><span>写作、开源、摄影……</span></li>
+      </ul>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2 class="section-title">技能</h2>
+      <ul class="skills">
+        <li>HTML / CSS</li>
+        <li>JavaScript</li>
+        <li>Git / GitHub</li>
+        <li>Node.js</li>
+        <li>Python</li>
+        <li>UI 设计</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2 class="section-title">项目</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>项目一</h3>
+          <p>用一两句话介绍这个项目做了什么、解决了什么问题。</p>
+          <a href="#" aria-label="查看项目一">查看详情 →</a>
+        </article>
+        <article class="card">
+          <h3>项目二</h3>
+          <p>用一两句话介绍这个项目做了什么、解决了什么问题。</p>
+          <a href="#" aria-label="查看项目二">查看详情 →</a>
+        </article>
+        <article class="card">
+          <h3>项目三</h3>
+          <p>用一两句话介绍这个项目做了什么、解决了什么问题。</p>
+          <a href="#" aria-label="查看项目三">查看详情 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2 class="section-title">联系</h2>
+      <p class="section-text">欢迎通过以下方式找到我：</p>
+      <ul class="links">
+        <li><a href="https://github.com/你的用户名" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+        <li><a href="#" target="_blank" rel="noopener">博客 / 社交账号</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 你的名字 · 用 HTML 与 CSS 手写</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -727,6 +727,9 @@ tr:nth-child(even) td { background: #f7fafd; }
   .page { padding: 20px 14px; }
 }
 
+.dm-entry { color:#09685b; background:#edfaf5; border-color:#c4e5da; font-weight:600 }
+@media(max-width:560px){.brand-extra{display:none}.header-actions{gap:5px}.header-btn{padding:0 8px}.brand{gap:5px}}
+@media(max-width:380px){.brand-mark{display:none}.header-inner{gap:4px}.toc-toggle{padding:0 6px}.header-btn{padding:0 6px}}
 /* ---------- 打印 / 存 PDF ---------- */
 @media print {
   @page { size: A4; margin: 12mm 13mm; }
@@ -806,6 +809,7 @@ tr:nth-child(even) td { background: #f7fafd; }
     <button class="toc-toggle" id="tocToggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ 目录</button>
     <a class="brand" href="#top"><span class="brand-mark">逻</span><span class="brand-text">逻辑设计<span class="brand-extra"> · 复习讲义</span></span></a>
     <nav class="header-actions" aria-label="站点操作">
+      <a class="header-btn dm-entry" href="./discrete-math/">离散数学</a>
       <a class="header-btn hide-sm" href="https://github.com/1iusha/ppt2notes" target="_blank" rel="noopener">讲义仓库</a>
       <button class="header-btn" id="printBtn" type="button">打印 / PDF</button>
     </nav>

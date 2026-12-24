@@ -10,8 +10,8 @@
 
 ## 同一模板与课程来源
 
-- 读取[两门课程的内容源稿与构建参数](https://github.com/1iusha/ppt2notes/blob/main/examples/README.md#在线阅读页)。根目录数字逻辑使用 19 页配套视频版，离散数学位于 discrete-math/。保留已发布的 PDF、课程切换链接、各节 PDF 页码和原有课程标识。
-- 模型只编辑内容稿。两门课程必须运行同一版本的生成器，禁止重写首页或手改输出。相同命令追加 --check，核对首页和全部资源。对比两门课的 style.css、reader.js、mark.svg、surface.svg，四个文件都应逐字节相同。
+- 读取[三门课程的内容源稿与构建参数](https://github.com/1iusha/ppt2notes/blob/main/examples/README.md#在线阅读页)。根目录数字逻辑使用 19 页配套视频版，离散数学位于 discrete-math/，计算机系统基础位于 computer-systems/，使用 442 页题库版。每门课重复使用两次 --related 链接另两门课。保留已发布的 PDF、课程切换链接、各节 PDF 页码和原有课程标识。
+- 模型只编辑内容稿。三门课程必须运行同一版本的生成器，禁止重写首页或手改输出。相同命令追加 --check，核对首页和全部资源。对比三门课的 style.css、reader.js、mark.svg、surface.svg，四个文件都应逐字节相同。
 - 更新时只替换目标课程的生成文件，不要清空根目录或覆盖其他课程。
 
 ## 检查与发布

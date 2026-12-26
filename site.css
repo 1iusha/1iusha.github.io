@@ -32,7 +32,7 @@ nav [aria-current]:after{transform:translateX(-50%) scaleX(1)}
 .landscape,.landscape img,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .landscape{z-index:-2}
 .landscape img{object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity 1.7s ease}
-.landscape img:first-child,[data-time="1"] img:nth-child(2),[data-time="2"] img:nth-child(3){opacity:1}
+.landscape picture:first-child img,[data-time="1"] picture:nth-child(2) img,[data-time="2"] picture:nth-child(3) img{opacity:1}
 .shade{z-index:-1;background:linear-gradient(180deg,#00122863,transparent 22%,transparent 74%,#001121b0),linear-gradient(90deg,#00162e61,transparent 68%)}
 .intro{margin-left:9.5vw;padding-bottom:1vh}
 .eyebrow,.scroll{font-size:12px;font-weight:600;letter-spacing:.24em;display:flex;align-items:center;gap:16px}
@@ -89,7 +89,7 @@ h3{display:flex;align-items:center;justify-content:space-between;font-size:clamp
 .section p{line-height:1.9;color:#bdccdc}
 #about{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:7vw;border-top:1px solid #ffffff20}
 #about h2{margin-bottom:24px}
-.portrait{height:100%;min-height:320px;background:url(assets/night.webp) 84% center/cover;border-radius:22px}
+.portrait{height:100%;min-height:320px;background:url(assets/night-1920.webp) 84% center/cover;border-radius:22px}
 .profile{margin-top:26px;font-weight:600;color:var(--mint)}
 footer{padding:34px 0;color:#c1ccda;border-top:1px solid #ffffff20;font-size:14px}
 footer svg{transform:rotate(180deg)}

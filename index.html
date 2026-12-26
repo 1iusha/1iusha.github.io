@@ -7,8 +7,8 @@
 <title>1iusha · Changxuan Wang</title>
 <meta name="description" content="Changxuan Wang 的个人主页。开源学习工具、课件整理与复习资料。">
 <link rel="icon" href="mark.svg">
-<link rel="preload" as="image" href="assets/day.webp">
-<link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="site.css?v=hd">
 <script defer src="site.js"></script>
 </head>
 <body>
@@ -33,7 +33,18 @@
 <main>
 <section id="home" data-time="0">
 <div class="landscape" aria-hidden="true">
-<img src="assets/day.webp" alt="" fetchpriority="high"><img src="assets/dusk.webp" alt=""><img src="assets/night.webp" alt="">
+<picture>
+  <source media="(max-width: 600px) and (max-aspect-ratio: 7/10)" sizes="(max-height: 560px) 414px, (max-height: 710px) 73.75svh, 78.16svh" srcset="assets/day-mobile-1080.webp 1080w, assets/day-mobile-1680.webp 1680w, assets/day-mobile-2160.webp 2160w, assets/day-mobile-3344.webp 3344w">
+  <img src="assets/day-1920.webp" alt="" sizes="(min-aspect-ratio: 16/9) 100vw, 177.69svh" srcset="assets/day-1920.webp 1920w, assets/day-2560.webp 2560w, assets/day-3840.webp 3840w, assets/day-5120.webp 5120w, assets/day-6688.webp 6688w" fetchpriority="high">
+</picture>
+<picture>
+  <source media="(max-width: 600px) and (max-aspect-ratio: 7/10)" sizes="(max-height: 560px) 414px, (max-height: 710px) 73.75svh, 78.16svh" srcset="assets/dusk-mobile-1080.webp 1080w, assets/dusk-mobile-1680.webp 1680w, assets/dusk-mobile-2160.webp 2160w, assets/dusk-mobile-3344.webp 3344w">
+  <img src="assets/dusk-1920.webp" alt="" sizes="(min-aspect-ratio: 16/9) 100vw, 177.69svh" srcset="assets/dusk-1920.webp 1920w, assets/dusk-2560.webp 2560w, assets/dusk-3840.webp 3840w, assets/dusk-5120.webp 5120w, assets/dusk-6688.webp 6688w" fetchpriority="low">
+</picture>
+<picture>
+  <source media="(max-width: 600px) and (max-aspect-ratio: 7/10)" sizes="(max-height: 560px) 414px, (max-height: 710px) 73.75svh, 78.16svh" srcset="assets/night-mobile-1080.webp 1080w, assets/night-mobile-1680.webp 1680w, assets/night-mobile-2160.webp 2160w, assets/night-mobile-3344.webp 3344w">
+  <img src="assets/night-1920.webp" alt="" sizes="(min-aspect-ratio: 16/9) 100vw, 177.69svh" srcset="assets/night-1920.webp 1920w, assets/night-2560.webp 2560w, assets/night-3840.webp 3840w, assets/night-5120.webp 5120w, assets/night-6688.webp 6688w" fetchpriority="low">
+</picture>
 <canvas></canvas>
 </div>
 <div class="shade"></div>

@@ -15,7 +15,110 @@ function label(button, title) {
   button.title = title;
   button.setAttribute('aria-label', title);
 }
+
+// Keep one playhead per landscape. No media request is made until the first click.
+const music = (() => {
+  const button = $('#music');
+  // Some mobile browsers allow volume control only through the device.
+  // Reuse one unlocked player there so two tracks never sound at full volume.
+  const first = new Audio();
+  first.volume = 0;
+  const canBlend = first.volume === 0;
+  const tracks = ['day','dusk','night'].map((name, i) => {
+    const audio = i && canBlend ? new Audio() : first;
+    audio.loop = true;
+    audio.preload = 'none';
+    return {audio, url:'assets/'+name+'.m4a', level:[.25,.27,.20][i], fade:0, position:0};
+  });
+  let selected = null, loaded = null, request = 0, failed = false;
+
+  function render() {
+    const on = !!selected;
+    const audible = on && tracks.some(({audio}) => !audio.paused && audio.readyState >= 3);
+    button.classList.toggle('is-playing', audible);
+    button.setAttribute('aria-pressed', String(on));
+    const text = failed ? ['音乐加载失败，点击重试','Music unavailable, retry']
+      : on ? ['暂停背景音乐','Pause background music'] : ['播放背景音乐','Play background music'];
+    label(button, text[en]);
+  }
+  function stop(error = false) {
+    request++;
+    selected = null;
+    failed = error;
+    for (const track of tracks) {
+      clearInterval(track.fade);
+      track.audio.pause();
+      track.audio.volume = 0;
+    }
+    render();
+  }
+  function fadeTo(track, target, ms) {
+    clearInterval(track.fade);
+    const audio = track.audio, from = audio.volume, start = performance.now();
+    track.fade = setInterval(() => {
+      const progress = Math.min(1, (performance.now() - start) / ms);
+      audio.volume = from + (target - from) * progress;
+      if (progress === 1) {
+        clearInterval(track.fade);
+        if (!target) audio.pause();
+      }
+    }, 30);
+  }
+  async function playScene() {
+    const next = tracks[scene];
+    if (selected === next) return;
+    const id = ++request;
+    const switching = !!selected;
+    selected = next;
+    failed = false;
+    clearInterval(next.fade);
+    const audio = next.audio;
+    if (!canBlend && loaded !== next) {
+      if (loaded) loaded.position = audio.currentTime;
+      audio.src = next.url;
+      loaded = next;
+    } else if (!audio.src || audio.error) {
+      audio.src = next.url;
+    }
+    if (canBlend && audio.paused) audio.volume = 0;
+    render();
+    try {
+      await audio.play();
+    } catch {
+      if (id === request) stop(true);
+      return;
+    }
+    // A slower load must never override a later click or scene change.
+    if (id !== request) {
+      if (canBlend && selected !== next && !audio.volume) audio.pause();
+      return;
+    }
+    if (canBlend) {
+      for (const track of tracks) {
+        if (track !== next && !track.audio.paused) fadeTo(track, 0, 1500);
+      }
+      fadeTo(next, next.level, switching ? 1500 : 450);
+    }
+    render();
+  }
+  if (!canBlend) first.onloadedmetadata = () => {
+    if (loaded.position > 0) first.currentTime = loaded.position;
+  };
+  for (const audio of new Set(tracks.map(track => track.audio))) {
+    audio.onplaying = audio.onwaiting = render;
+    audio.onpause = () => {
+      if (selected?.audio === audio && audio.paused) stop();
+    };
+    audio.onerror = () => {
+      if (selected?.audio === audio) stop(true);
+    };
+  }
+  button.onclick = () => selected ? stop() : playScene();
+  return {render, switchScene() { if (selected) playScene(); }};
+})();
+
 function controls() {
+  music.render();
   buttons.forEach((button,index) => {
     button.setAttribute('aria-pressed', index === scene);
     label(button,modes[en][index]);
@@ -33,6 +136,7 @@ function selectScene(index) {
   scene = (index + 3) % 3;
   hero.dataset.time = scene;
   elapsed = 0;
+  music.switchScene();
   controls();
   draw();
 }

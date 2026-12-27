@@ -8,8 +8,8 @@
 <meta name="description" content="Changxuan Wang 的个人主页。开源学习工具、课件整理与复习资料。">
 <link rel="icon" href="mark.svg">
 
-<link rel="stylesheet" href="site.css?v=hd">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=music1">
+<script defer src="site.js?v=music1"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,7 +28,20 @@
 <header>
 <a class="brand" href="#home"><img src="mark.svg" alt="">1iusha</a>
 <nav><a href="#home" aria-current="location" data-en="Home">首页</a><a href="#work" data-en="Projects">作品</a><a href="#about" data-en="About">关于我</a></nav>
-<div class="utilities"><button id="language" aria-label="Switch to English"><svg><use href="#globe"/></svg><span>EN</span></button><button id="screen" aria-label="全屏"><svg><use href="#expand"/></svg></button></div>
+<div class="utilities">
+<button id="music" type="button" aria-label="播放背景音乐" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-width="2" d="M8.5 18V5.8L20 3v12"/>
+    <path fill="currentColor" d="M8.5 6 20 3v3L8.5 8.8Z"/>
+    <g fill="currentColor" stroke="none">
+      <ellipse cx="5.9" cy="18.4" rx="3.7" ry="2.8" transform="rotate(-22 5.9 18.4)"/>
+      <ellipse cx="17.4" cy="15.4" rx="3.7" ry="2.8" transform="rotate(-22 17.4 15.4)"/>
+    </g>
+  </svg>
+</button>
+<button id="language" aria-label="Switch to English"><svg><use href="#globe"/></svg><span>EN</span></button>
+<button id="screen" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+</div>
 </header>
 <main>
 <section id="home" data-time="0">
@@ -69,7 +82,6 @@
 <button id="motion" class="glass" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
 </div>
 </div>
-<audio controls preload="none" src="assets/pianai.m4a" aria-label="偏爱" title="偏爱" style="position:absolute;right:var(--edge);bottom:clamp(84px,11vh,128px);z-index:5;width:min(260px,70vw)"></audio>
 </section>
 <section id="work" class="section">
 <div class="eyebrow">SELECTED WORK</div>
